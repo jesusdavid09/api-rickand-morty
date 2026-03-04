@@ -1,0 +1,36 @@
+<h1>Personajes Rick and Morty</h1>
+
+<div class="container">
+  <div class="card" *ngFor="let character of characters">
+
+    <img [src]="character.image" alt="{{ character.name }}">
+
+    <h3>{{ character.name }}</h3>
+
+    <p 
+      [ngClass]="{
+        'alive': character.status === 'Alive',
+        'dead': character.status === 'Dead',
+        'unknown': character.status === 'unknown'
+      }">
+      {{ character.status }} - {{ character.species }}
+    </p>
+
+    <p><strong>Género:</strong> {{ character.gender }}</p>
+
+    <p *ngIf="character.type">
+      <strong>Tipo:</strong> {{ character.type }}
+    </p>
+
+    <p><strong>Origen:</strong> {{ character.origin.name }}</p>
+
+    <p><strong>Ubicación actual:</strong> {{ character.location.name }}</p>
+
+    <p><strong>Episodios:</strong> {{ character.episode.length }}</p>
+
+    <p class="date">
+      <strong>Creado:</strong> {{ character.created | date:'medium' }}
+    </p>
+
+  </div>
+</div>
